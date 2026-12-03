@@ -8,6 +8,7 @@
 - 카드 클릭 → 상세 읽기 모달 (Esc / 바깥 클릭으로 닫기)
 - ♡ 북마크 — 이 기기 브라우저(localStorage)에 저장
 - 오늘의 랜덤 지식 뽑기
+- 앱 설치(PWA) + 오프라인에서도 읽기
 
 ## 구조
 ```
@@ -16,6 +17,9 @@ css/style.css         디자인
 js/data.js            콘텐츠 (카테고리 + 카드) ← 글 추가/수정은 여기만
 js/app.js             검색·필터·북마크·모달 로직
 scripts/check-data.js 콘텐츠 검사 (node scripts/check-data.js)
+manifest.webmanifest  앱 설치 정보 (이름, 아이콘, 색)
+sw.js                 서비스 워커 (오프라인 캐시)
+icons/                앱 아이콘
 ```
 
 ## 실행
@@ -37,7 +41,14 @@ scripts/check-data.js 콘텐츠 검사 (node scripts/check-data.js)
 ```
 추가 후 `node scripts/check-data.js`로 빠진 칸·중복 id·잘못된 카테고리를 확인하세요.
 
+## 휴대폰에 앱으로 설치
+- 안드로이드 Chrome: 사이트 접속 → 메뉴(⋮) → **앱 설치** (또는 홈 화면에 추가)
+- 아이폰 Safari: 공유 버튼 → **홈 화면에 추가**
+
 ## 배포 (GitHub Pages, 무료)
+main에 push하면 `.github/workflows/pages.yml`이 자동 배포합니다. 주소: https://thd051130-crypto.github.io/m/
+
+처음 설정할 때:
 1. GitHub 저장소 → **Settings → Pages**
 2. Source: **Deploy from a branch**, Branch: **main** / **/(root)** → Save
 3. 1~2분 뒤 `https://<계정>.github.io/<저장소>/` 에서 열림

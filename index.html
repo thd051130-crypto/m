@@ -6,6 +6,11 @@
 <title>오늘의 발견 — 개인 지식 포털</title>
 <meta name="description" content="경제부터 우주, 심리, 역사, 기술까지. 궁금했던 세상을 가볍게 탐험하는 나만의 지식 공간.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<meta name="theme-color" content="#18211d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오늘의 발견">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -89,5 +94,10 @@
 </div>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
 </body>
 </html>
