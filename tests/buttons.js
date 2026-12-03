@@ -1,5 +1,5 @@
 // 버튼 자동 점검: 화면의 모든 버튼을 실제로 눌러보고 오류가 없는지 확인합니다.
-//   npm test               (데스크톱 + 휴대폰 크기, 약 10~30초)
+//   npm test               (데스크톱 + 휴대폰 크기 동시에, 약 10초)
 //   npm test -- --headed   (브라우저 창을 띄워서 눈으로 보기)
 // 실패하면 tests/output/ 에 스크린샷이 남습니다.
 const { chromium, devices } = require('playwright');
@@ -9,24 +9,22 @@ const { start } = require('../scripts/serve');
 
 const OUT = path.join(__dirname, 'output');
 const results = [];
-let current = '';
 
-function check(name, ok, detail = '') {
-  results.push({ view: current, name, ok, detail });
-  console.log(`${ok ? '  ✓' : '  ✗'} ${name}${detail ? ' — ' + detail : ''}`);
-}
-
-async function step(page, name, fn) {
-  try { await fn(); check(name, true); } catch (e) {
-    check(name, false, e.message.split('\n')[0]);
-    fs.mkdirSync(OUT, { recursive: true });
-    await page.screenshot({ path: path.join(OUT, `${current}-${name.replace(/[^\w가-힣]+/g, '_')}.png`) }).catch(() => {});
-  }
-}
-
+// 데스크톱·휴대폰을 동시에 돌리므로 화면별로 결과를 모아 두었다가 끝나고 한 번에 출력
 async function run(browser, base, label, ctxOpts) {
-  current = label;
-  console.log(`\n[${label}]`);
+  const log = [`\n[${label}]`];
+  const check = (name, ok, detail = '', ms) => {
+    results.push({ view: label, name, ok, detail, ms });
+    log.push(`${ok ? '  ✓' : '  ✗'} ${name}${detail ? ' — ' + detail : ''}${ms != null ? ` (${(ms / 1000).toFixed(1)}초)` : ''}`);
+  };
+  const step = async (page, name, fn) => {
+    const t = Date.now();
+    try { await fn(); check(name, true, '', Date.now() - t); } catch (e) {
+      check(name, false, e.message.split('\n')[0], Date.now() - t);
+      fs.mkdirSync(OUT, { recursive: true });
+      await page.screenshot({ path: path.join(OUT, `${label}-${name.replace(/[^\w가-힣]+/g, '_')}.png`) }).catch(() => {});
+    }
+  };
   const ctx = await browser.newContext({ ...ctxOpts, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   const errors = [];
@@ -79,7 +77,7 @@ async function run(browser, base, label, ctxOpts) {
     await page.locator('#dayNav').waitFor();
     const label = await page.textContent('#dayLabel');
     await page.click('#nextDay');
-    await page.waitForFunction((l) => document.querySelector('#dayLabel').textContent !== l || true, label);
+    await page.waitForFunction((l) => document.querySelector('#dayLabel').textContent !== l, label);
     await cards.first().waitFor();
     await page.click('#prevDay');
     await page.waitForFunction((l) => document.querySelector('#dayLabel').textContent === l, label);
@@ -150,7 +148,8 @@ async function run(browser, base, label, ctxOpts) {
     const ids = await cards.evaluateAll((els) => els.slice(0, 10).map((e) => e.dataset.id));
     let opened = 0;
     for (const id of ids) {
-      await page.goto(base + '#' + id);
+      // 페이지 새로 읽지 않고 주소 #id 만 바꿔 열기 (공유 링크 경로도 함께 점검, 테스트 시간 단축)
+      await page.evaluate((id) => { location.hash = id; }, id);
       await page.locator(`#modal.show #modalContent[data-id="${id}"]`).waitFor();
       const targets = await page.locator('#modalContent [data-open]').evaluateAll((els) => els.map((e) => e.dataset.open));
       for (const t of targets) {
@@ -204,6 +203,7 @@ async function run(browser, base, label, ctxOpts) {
 
   check('콘솔 오류 없음', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
+  return log;
 }
 
 (async () => {
@@ -214,8 +214,11 @@ async function run(browser, base, label, ctxOpts) {
   const browser = await chromium.launch(opts);
   const t0 = Date.now();
   try {
-    await run(browser, base, 'desktop', { viewport: { width: 1280, height: 900 } });
-    await run(browser, base, 'mobile', { ...devices['Pixel 7'] });
+    const logs = await Promise.all([
+      run(browser, base, 'desktop', { viewport: { width: 1280, height: 900 } }),
+      run(browser, base, 'mobile', { ...devices['Pixel 7'] })
+    ]);
+    logs.flat().forEach((l) => console.log(l));
   } finally {
     await browser.close();
     server.close();

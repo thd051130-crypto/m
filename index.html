@@ -11,7 +11,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="오늘의 발견">
+<script>window.metaReq = fetch('data/meta.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('meta'); return r.json(); });</script>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -100,7 +102,6 @@
 </div>
 </div>
 </div>
-<script src="js/app.js"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

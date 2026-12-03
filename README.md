@@ -33,7 +33,7 @@ tests/buttons.js         모든 버튼 자동 점검 (Playwright)
 ```
 node scripts/build.js            # 콘텐츠 바꾼 뒤 반드시 실행
 node scripts/serve.js            # http://localhost:8000 에서 보기
-npm test                         # 버튼 전부 눌러보기 (데스크톱+휴대폰, 약 10초)
+npm test                         # 버튼 전부 눌러보기 (데스크톱+휴대폰 동시, 약 9초)
 node tools/gen/import.js new.tsv # 새 카드 추가
 node tools/gen/review.js         # 검수 대기열 (위험한 카드부터)
 ```
