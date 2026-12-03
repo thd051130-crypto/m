@@ -117,7 +117,13 @@
   $('searchInput').onkeydown = (e) => { if (e.key === 'Enter') $('searchBtn').click(); };
   $('savedView').onclick = () => reset({ onlySaved: true });
   $('allView').onclick = () => reset();
-  $('randomBtn').onclick = (e) => { e.preventDefault(); openItem(ITEMS[Math.floor(Math.random() * ITEMS.length)].id); };
+  $('randomCard').onclick = (e) => { e.preventDefault(); openItem(ITEMS[Math.floor(Math.random() * ITEMS.length)].id); };
+  $('homeLink').onclick = (e) => {
+    e.preventDefault();
+    closeModal();
+    reset();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   $('closeModal').onclick = closeModal;
   $('modal').onclick = (e) => { if (e.target === $('modal')) closeModal(); };

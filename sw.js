@@ -1,5 +1,5 @@
 // 오프라인 캐시용 서비스 워커. 파일을 바꾸면 VERSION을 올리세요(안 올려도 온라인이면 최신을 받아옵니다).
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'discover-' + VERSION;
 const ASSETS = [
   './', 'index.html', 'css/style.css', 'js/data.js', 'js/app.js', 'manifest.webmanifest',
