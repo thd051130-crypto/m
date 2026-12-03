@@ -224,12 +224,17 @@
     q ? go({ mode: 'search', query: q }) : go({ day: todayIndex() });
   };
   $('searchInput').onkeydown = (e) => { if (e.key === 'Enter') $('searchBtn').click(); };
+  // 검색창을 누르는 순간 검색 인덱스를 미리 받아 둠 (타이핑하는 동안 다운로드)
+  $('searchInput').onfocus = () => { if (meta) load('search.json').catch(() => {}); };
   $('savedView').onclick = () => go({ mode: 'saved' });
   $('allView').onclick = () => go({ day: todayIndex() });
   $('randomCard').onclick = async (e) => {
     e.preventDefault();
-    const day = Math.floor(Math.random() * meta.days);
-    const items = await load(`day/${day}.json`);
+    // id가 d1~d(total)로 이어져 있으니 바로 고름 → 요청 1번 (빈 번호면 오늘 목록에서 고름)
+    const id = 'd' + String(1 + Math.floor(Math.random() * meta.total)).padStart(3, '0');
+    const c = await loadCard(id).catch(() => null);
+    if (c) return openItem(id);
+    const items = await load(`day/${todayIndex()}.json`);
     openItem(items[Math.floor(Math.random() * items.length)][0]);
   };
   $('homeLink').onclick = (e) => {
@@ -250,8 +255,8 @@
 
   // ---- 시작 ----
   $('dateLabel').textContent = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · TODAY’S EXPLORATION';
-  fetch('data/meta.json', { cache: 'no-cache' })
-    .then((r) => r.json())
+  // index.html <head>에서 미리 시작한 요청을 이어받음 (app.js 다운로드와 동시에 진행 → 첫 화면 왕복 1번 절약)
+  (window.metaReq || fetch('data/meta.json', { cache: 'no-cache' }).then((r) => r.json()))
     .then((m) => {
       meta = m;
       $('totalCount').textContent = meta.total.toLocaleString('ko-KR');
