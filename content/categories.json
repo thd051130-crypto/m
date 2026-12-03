@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "economy",
+  "name": "경제·돈",
+  "emoji": "💰"
+ },
+ {
+  "slug": "science",
+  "name": "과학·우주",
+  "emoji": "🔭"
+ },
+ {
+  "slug": "psychology",
+  "name": "심리·인간",
+  "emoji": "🧠"
+ },
+ {
+  "slug": "history",
+  "name": "역사·문화",
+  "emoji": "🏛️"
+ },
+ {
+  "slug": "tech",
+  "name": "기술·AI",
+  "emoji": "🤖"
+ },
+ {
+  "slug": "life",
+  "name": "생활·건강",
+  "emoji": "🌿"
+ },
+ {
+  "slug": "nature",
+  "name": "자연·환경",
+  "emoji": "🌎"
+ },
+ {
+  "slug": "travel",
+  "name": "여행·장소",
+  "emoji": "🗺️"
+ },
+ {
+  "slug": "art",
+  "name": "예술·디자인",
+  "emoji": "🎨"
+ },
+ {
+  "slug": "sports",
+  "name": "스포츠",
+  "emoji": "🏃"
+ },
+ {
+  "slug": "law",
+  "name": "법·사회",
+  "emoji": "⚖️"
+ },
+ {
+  "slug": "food",
+  "name": "음식",
+  "emoji": "🍜"
+ }
+]

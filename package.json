@@ -1,0 +1,15 @@
+{
+  "name": "today-discovery",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "serve": "node scripts/serve.js",
+    "test": "node tests/buttons.js",
+    "import": "node tools/gen/import.js",
+    "review": "node tools/gen/review.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
