@@ -1,0 +1,17 @@
+{
+  "name": "오늘의 발견 — 개인 지식 포털",
+  "short_name": "오늘의 발견",
+  "description": "경제부터 우주, 심리, 역사, 기술까지. 궁금했던 세상을 가볍게 탐험하는 나만의 지식 공간.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#18211d",
+  "lang": "ko",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
