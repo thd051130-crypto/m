@@ -16,8 +16,7 @@
 <body>
 <header class="top">
 <div class="wrap topin">
-<div class="brand">오늘의 <span>발견✦</span>
-</div>
+<a class="brand" id="homeLink" href="./" aria-label="오늘의 발견 첫 화면으로">오늘의 <span>발견✦</span></a>
 <nav class="topnav">
 <button class="pillbtn" id="savedView">♡ 저장한 글</button>
 <button class="pillbtn" id="allView">전체 콘텐츠</button>
@@ -42,6 +41,13 @@
 <div class="stat">
 <b id="savedCount">0</b>개 저장</div>
 </div>
+<section class="randomwrap">
+<article class="feature dark" id="randomCard">
+<h3>🧭 무작위 발견</h3>
+<p>평소 찾아보지 않았던 분야에서 하나의 흥미로운 주제를 골라보세요.</p>
+<a href="#" id="randomBtn">오늘의 랜덤 지식 뽑기 →</a>
+</article>
+</section>
 <div class="sectionhead">
 <h2>주제별 탐험</h2>
 <p>원하는 분야를 골라보세요</p>
@@ -54,12 +60,7 @@
 </div>
 <section class="grid" id="contentGrid">
 </section>
-<section class="featuregrid">
-<article class="feature dark">
-<h3>🧭 무작위 발견</h3>
-<p>평소 찾아보지 않았던 분야에서 하나의 흥미로운 주제를 골라보세요.</p>
-<a href="#" id="randomBtn">오늘의 랜덤 지식 뽑기 →</a>
-</article>
+<section class="featuregrid two">
 <article class="feature">
 <h3>🗒️ 나만의 북마크</h3>
 <p>관심 있는 카드의 하트를 눌러 저장하세요. 이 브라우저에 저장됩니다.</p>
