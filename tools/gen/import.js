@@ -1,6 +1,6 @@
 // 새 카드 묶음을 content/ 에 넣기 (AI가 만든 결과를 검사·중복제거 후 추가)
 //   node tools/gen/import.js 파일.tsv [--dry]
-// 토큰 절약용 한 줄 형식 (탭 구분, 키 이름 없음):
+// 토큰 절약용 한 줄 형식 (탭 또는 | 구분, 키 이름 없음):
 //   카테고리slug  이모지  제목  요약  본문  더알아보기  태그(쉼표)  상위카드제목(없으면 비움)
 // .jsonl 도 받습니다: {"cat":"economy","emoji":..,"title":..,"summary":..,"body":..,"more":..,"tags":[..],"parent":"상위 제목"}
 const fs = require('fs');
@@ -17,7 +17,7 @@ const cards = loadCards();
 
 const rows = fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => {
   if (l.trim().startsWith('{')) return JSON.parse(l);
-  const [cat, emoji, title, summary, body, more, tags, parent] = l.split('\t');
+  const [cat, emoji, title, summary, body, more, tags, parent] = (l.includes('\t') ? l.split('\t') : l.split('|')).map((x) => x.trim());
   return { cat, emoji, title, summary, body, more, tags: (tags || '').split(',').map((t) => t.trim()).filter(Boolean), parent: (parent || '').trim() };
 });
 

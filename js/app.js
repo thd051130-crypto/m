@@ -162,6 +162,7 @@
         <a class="pillbtn" id="modalReport" target="_blank" rel="noopener" href="${REPORT_URL}?title=${encodeURIComponent(`[내용 오류] ${id} ${c.t}`)}&body=${encodeURIComponent(`카드: ${id} ${c.t}\n\n틀린 부분:\n\n올바른 내용(출처가 있으면 함께):\n`)}&labels=content-error">⚑ 틀린 내용 신고</a>
         <span class="status st-${c.st}" title="검수 상태">${STATUS[c.st] || c.st}</span>
       </div>`;
+    $('modalContent').dataset.id = id;
     $('modal').classList.add('show');
     $('modalContent').scrollTop = 0;
     $('modal').querySelector('.modalbox').scrollTop = 0;

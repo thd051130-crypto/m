@@ -151,14 +151,14 @@ async function run(browser, base, label, ctxOpts) {
     let opened = 0;
     for (const id of ids) {
       await page.goto(base + '#' + id);
-      await page.locator('#modal.show h2').waitFor();
+      await page.locator(`#modal.show #modalContent[data-id="${id}"]`).waitFor();
       const targets = await page.locator('#modalContent [data-open]').evaluateAll((els) => els.map((e) => e.dataset.open));
       for (const t of targets) {
         await page.click(`#modalContent [data-open="${t}"] >> nth=0`);
-        await page.waitForFunction((t) => location.hash === '#' + t, t);
+        await page.locator(`#modalContent[data-id="${t}"]`).waitFor();
         opened++;
         await page.click('#modalBack');
-        await page.waitForFunction((id) => location.hash === '#' + id, id);
+        await page.locator(`#modalContent[data-id="${id}"]`).waitFor();
       }
     }
     check(`  └ 칩 ${opened}개 눌러봄`, true);
