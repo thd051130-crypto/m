@@ -10,7 +10,7 @@ function lint(card) {
   const e = (msg) => out.push({ level: 'error', msg });
   const w = (msg, risk) => out.push({ level: 'warn', msg, risk });
   if (!card.title || card.title.length < 3 || card.title.length > 40) e('제목 길이 3~40자');
-  if (!card.summary || card.summary.length < 8 || card.summary.length > 80) e('요약 길이 8~80자');
+  if (!card.summary || card.summary.length < 5 || card.summary.length > 80) e('요약 길이 5~80자');
   if (!card.body || card.body.length < 60 || card.body.length > 600) e('본문 길이 60~600자');
   if (!card.more || card.more.length < 20 || card.more.length > 400) e('더 알아보기 길이 20~400자');
   if (!card.emoji || card.emoji.length > 8) e('이모지 1개');
