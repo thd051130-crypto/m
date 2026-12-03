@@ -1,8 +1,8 @@
 // 오프라인 캐시용 서비스 워커. 파일을 바꾸면 VERSION을 올리세요(안 올려도 온라인이면 최신을 받아옵니다).
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'discover-' + VERSION;
 const ASSETS = [
-  './', 'index.html', 'css/style.css', 'js/data.js', 'js/app.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/style.css', 'js/app.js', 'data/meta.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'
 ];
 
@@ -18,7 +18,7 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// 네트워크 우선, 실패하면 캐시 (콘텐츠가 늘어나도 온라인이면 바로 반영)
+// 네트워크 우선, 실패하면 캐시. data/ 조각은 한 번 본 것만 저장 → 오프라인에서도 읽은 카드는 다시 열림
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
